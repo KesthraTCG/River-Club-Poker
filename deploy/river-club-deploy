@@ -23,6 +23,7 @@ if [[ ! -d "$release" ]]; then
   tmp=$(mktemp -d "$base/releases/.incoming.XXXXXXXX")
   trap 'rm -rf -- "$tmp"' EXIT
   git --git-dir="$repo" archive "$sha" | tar -xf - -C "$tmp"
+  chmod 755 "$tmp"
   mv "$tmp" "$release"
   trap - EXIT
 fi
