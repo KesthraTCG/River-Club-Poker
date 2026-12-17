@@ -150,20 +150,66 @@ button:focus-visible,input:focus-visible,select:focus-visible,.card.pick:focus-v
 @media(max-width:380px){.seat{width:84px}.seatname b{max-width:68px}.tablearea{height:470px}.board .card{width:26px;height:40px}.board .card .suit{font-size:13px}.felt{width:72%}}
 @media(max-width:650px){.tablearea{--seat-x:36%;--seat-y:40%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+.lobby-shell{max-width:1080px;margin:0 auto}
+body:has(.lobby-shell){background:radial-gradient(ellipse at 75% 22%,#213b30 0,#111d1a 42%,#0a1111 100%)}
+body:has(.lobby-shell) .wrap{max-width:none;padding:clamp(20px,4vh,42px) 28px 20px}
+body:has(.lobby-shell) .foot{margin-top:22px}
+.lobby-shell [hidden]{display:none!important}
+.lobby-intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;margin-bottom:clamp(20px,4vh,38px)}
+.lobby-kicker{display:flex;align-items:center;gap:10px;color:#c9ae76;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;margin-bottom:14px}
+.lobby-kicker:before{content:'';width:28px;height:1px;background:#c9ae76}
+.lobby-intro h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;font-size:clamp(39px,5.3vw,67px);line-height:1.04}
+.lobby-intro h1 em{color:#e4c581;font-weight:400}
+.lobby-intro p{color:#a7b6ac;line-height:1.55;margin-top:12px;max-width:460px}
+.lobby-emblem{width:94px;height:94px;border:1px solid #bca26a55;border-radius:50%;display:grid;place-items:center;color:#ddc387;font:50px Georgia,serif;box-shadow:inset 0 0 0 7px #192720,inset 0 0 0 8px #bca26a36}
+.lobby-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lobby-action{position:relative;min-height:180px;padding:24px;text-align:left;border:1px solid #435348;border-radius:12px;background:linear-gradient(145deg,#263a30,#162620);color:#eff1e8;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 16px 35px #0003}
+.lobby-action:first-child{background:linear-gradient(145deg,#405a3d,#233c2b);border-color:#9caa78}
+.lobby-action:hover:not(:disabled){filter:none;transform:translateY(-3px);border-color:#e4c581}
+.lobby-action:focus-visible,.lobby-back:focus-visible,.lobby-ranking-link:focus-visible,summary:focus-visible{outline:2px solid #f3d996;outline-offset:3px}
+.lobby-icon{display:grid;place-items:center;width:40px;height:40px;margin-bottom:auto;color:#e7c982;font:27px Georgia,serif}
+.lobby-action strong{font-family:Georgia,serif;font-weight:400;font-size:23px;letter-spacing:-.025em}
+.lobby-action small{display:block;color:#b5c3b6;font-size:13px;font-weight:400;margin-top:7px;line-height:1.35}
+.lobby-arrow{position:absolute;right:24px;bottom:25px;color:#e7c982;font-size:21px}
+.lobby-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;color:#9eafa3;font-size:13px}
+.lobby-ranking-link,.lobby-back{background:transparent;padding:8px 0;color:#e7c982;border-radius:0;font-size:13px}
+.lobby-ranking-link:hover:not(:disabled),.lobby-back:hover:not(:disabled){filter:none;color:#fff0c1;transform:none}
+.lobby-view{max-width:760px;margin:0 auto}
+.lobby-view .panel{background:#15231d;border-color:#435348;box-shadow:0 18px 45px #0004}
+.lobby-view .panelhead h2,.lobby-view>h2{font-family:Georgia,serif;font-weight:400;font-size:30px}
+.lobby-view .lobby-back{margin-bottom:12px}
+.lobby-view .choice{background:#101b17}
+.lobby-view .choice.active{background:#343626}
+.lobby-view label{margin-top:0}
+.lobby-options{grid-column:1/-1;border-top:1px solid #405047;padding-top:13px}
+.lobby-options summary{cursor:pointer;color:#dbc48e;font-size:13px;font-weight:700;list-style:none}
+.lobby-options summary::-webkit-details-marker{display:none}
+.lobby-options summary:after{content:'+';float:right;font-size:18px}
+.lobby-options[open] summary:after{content:'−'}
+.lobby-options .formgrid{margin-top:16px}
+.lobby-view .space{margin-top:14px}
+.lobby-view .formgrid{gap:12px}
+.lobby-view .panelhead{margin-bottom:15px}
+.lobby-view .ranking{max-height:50vh;overflow:auto}
+@media(max-width:700px){body:has(.lobby-shell) .wrap{padding:24px 16px 18px}.lobby-intro{margin-bottom:20px}.lobby-intro h1{font-size:42px}.lobby-intro p{font-size:14px}.lobby-emblem{width:66px;height:66px;font-size:34px}.lobby-menu{grid-template-columns:1fr;gap:9px}.lobby-action{min-height:0;padding:16px 48px 16px 67px}.lobby-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);margin:0}.lobby-action strong{font-size:20px}.lobby-action small{margin-top:3px;font-size:12px}.lobby-arrow{right:18px;bottom:50%;transform:translateY(50%)}.lobby-bottom{margin-top:12px}.lobby-view .panelhead h2{font-size:25px}}
+@media(max-width:380px){.lobby-emblem{display:none}.lobby-intro h1{font-size:37px}.lobby-intro p{margin-top:8px}.lobby-action{padding-top:12px;padding-bottom:12px}body:has(.lobby-shell) .foot{margin-top:12px}}
+@media(max-width:700px) and (max-height:650px){body:has(.lobby-shell) header{height:60px}body:has(.lobby-shell) .wrap{padding-top:15px}.lobby-intro{margin-bottom:12px}.lobby-kicker{margin-bottom:7px}.lobby-intro h1{font-size:34px}.lobby-intro p{margin-top:6px;line-height:1.35}.lobby-action{padding-top:10px;padding-bottom:10px}.lobby-bottom{margin-top:7px}body:has(.lobby-shell) .foot{margin-top:8px}}
 `;document.head.append(polish);
 const $=id=>document.getElementById(id), app=$('app'), modes={holdem:'Texas Hold’em',omaha:'Omaha Pot Limit',draw:'Five Card Draw',short:'Short Deck'},desc={holdem:'2 cartes · 5 communes',omaha:'4 cartes · exactement 2 utilisées',draw:'5 cartes · 1 échange',short:'36 cartes · 6 à As'}, stages={preflop:'Préflop',flop:'Flop',turn:'Turn',river:'River',bet1:'Premier tour',draw:'Échange de cartes',bet2:'Dernier tour',showdown:'Abattage',finished:'Terminé',lobby:'Salle d’attente'};let room=null,session=null,busy=false,variant='holdem',selected=[],raiseVal=null,lastLevel=0,sound=false,ac=null,boardFlips=new Map(),localEmotes=[],emoteQueue=Promise.resolve();
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=n=>Number(n||0).toLocaleString('fr-FR');function err(t){$('error').textContent=t||'';$('error').style.display=t?'block':'none'}
 let firebaseAuth=null,firebaseMethods=null,tournament=null,tournamentCodeValue=null,tournamentBusy=false,tournamentDone=Promise.resolve(),tournamentActionPending=false,renderedTournamentKey=null,tournamentGeneration=0;
+let firebaseState=window.isSecureContext?'loading':'unavailable';
+let lobbyView=new URLSearchParams(location.search).has('tournament')?'tournament':new URLSearchParams(location.search).has('room')?'join':'menu';
 async function setupFirebase(){
   try{
     const config=(await (await fetch('/firebase-config')).json()).config;
-    if(!config){showTournamentEntry();return}
+    if(!config){firebaseState='unavailable';showTournamentEntry();return}
     const appModule=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js');
     firebaseMethods=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
     firebaseAuth=firebaseMethods.getAuth(appModule.initializeApp(config));
+    firebaseState='ready';
     firebaseMethods.onAuthStateChanged(firebaseAuth,user=>{
-      if(!user){tournamentGeneration++;tournamentCodeValue=null;tournament=null;renderedTournamentKey=null;if(!session)home()}
-      else if(!room)home();
+      if(!user){tournamentGeneration++;tournamentCodeValue=null;tournament=null;renderedTournamentKey=null;if(!session&&!app.querySelector('.lobby-shell'))home()}
       if(!room)showTournamentEntry();
       let saved=null;try{saved=JSON.parse(localStorage.getItem('river-tournament'))}catch{}
       const invitation=new URLSearchParams(location.search).get('tournament');
@@ -172,24 +218,36 @@ async function setupFirebase(){
         if(!invitation||saved?.uid===user.uid||localStorage.getItem('river-name')||user.displayName)tournamentJoin(code);
       }
     });
-  }catch(e){err('Firebase indisponible : '+e.message);showTournamentEntry()}
+  }catch(e){firebaseState='unavailable';err('Firebase indisponible : '+e.message);showTournamentEntry()}
 }
 function showTournamentEntry(){
-  if(room||!app.querySelector('.lobbygrid'))return;
-  const section=document.createElement('section');section.className='panel space';section.id='tournament-entry';
+  const target=$('tournament-content'),rankingTarget=$('ranking-content');
+  if(room||!target||!rankingTarget)return;
+  const section=document.createElement('section');section.className='panel';section.id='tournament-entry';
   const user=firebaseAuth?.currentUser;
   section.innerHTML='<div class="panelhead"><h2>Tournois multi-tables</h2><span class="badge">Classement global</span></div>'+
-    (!firebaseAuth?'<p class="muted">L’authentification Firebase n’est pas encore configurée.</p>':
+    (!firebaseAuth?'<p class="muted">'+(firebaseState==='loading'?'Chargement de la connexion…':'L’authentification Firebase est indisponible.')+'</p>':
     !user?'<p class="muted">Connectez-vous pour participer aux tournois classés.</p><form id="auth-form" class="space"><label>E-mail</label><input name="email" type="email" autocomplete="email" required><label class="space">Mot de passe</label><input name="password" type="password" autocomplete="current-password" minlength="6" required><div class="space"><button class="primary" type="submit">Se connecter</button> <button type="button" class="ghost" id="auth-register">Créer un compte</button> <button type="button" class="ghost" id="auth-google">Continuer avec Google</button></div></form>':
     '<p class="muted">Connecté · Les victoires en tournois multi-tables alimentent le classement. La variante est celle sélectionnée ci-dessus.</p>'+(new URLSearchParams(location.search).get('tournament')?'<p class="gold space">Invitation reçue : indiquez votre pseudo, puis rejoignez le tournoi.</p>':'')+'<div class="formgrid space"><div><label for="tournament-name">Pseudo</label><input id="tournament-name" maxlength="24" value="'+esc(localStorage.getItem('river-name')||user.displayName||'')+'" placeholder="Votre pseudo"></div><div><label for="tournament-size">Places par table</label><select id="tournament-size">'+[2,3,4,5,6,7,8].map(n=>'<option '+(n===6?'selected':'')+(variant==='draw'&&n>6?' disabled':'')+'>'+n+'</option>').join('')+'</select></div><div><label for="tournament-stack">Tapis de départ</label><input id="tournament-stack" type="number" min="100" max="1000000" value="1000"></div><div><label for="tournament-bb">Grosse blinde initiale</label><input id="tournament-bb" type="number" min="2" value="20"></div><div><label for="tournament-minutes">Durée du niveau (min)</label><input id="tournament-minutes" type="number" min="1" max="60" value="7"></div><div><label for="tournament-growth">Progression des blindes</label><select id="tournament-growth"><option value="125">× 1,25</option><option value="150">× 1,5</option><option value="200" selected>× 2</option></select></div><button class="primary" id="tournament-create">Créer un tournoi privé</button><button class="ghost" id="auth-logout">Se déconnecter</button><div><label for="tournament-code">Code du tournoi</label><input id="tournament-code" maxlength="6" placeholder="ABC234" value="'+esc(new URLSearchParams(location.search).get('tournament')||'')+'"></div><button class="green" id="tournament-join">Rejoindre le tournoi</button></div>')+
-    '<div class="divider"></div><h3>Classement global · victoires</h3><div id="global-ranking" class="ranking space"><span class="muted">Chargement…</span></div>';
-  app.querySelector('.lobbygrid').after(section);
+    '';
+  target.replaceChildren(section);
+  rankingTarget.innerHTML='<section class="panel"><div class="panelhead"><h2>Classement global</h2><span class="badge">Victoires</span></div><p class="muted">Les vainqueurs des tournois multi-tables se retrouvent ici.</p><div id="global-ranking" class="ranking space"><span class="muted">Chargement…</span></div></section>';
   if(firebaseAuth&&!user){
     const form=$('auth-form');
+    for(const input of form.querySelectorAll('input')){input.id='auth-'+input.name;input.previousElementSibling.htmlFor=input.id}
     form.onsubmit=async e=>{e.preventDefault();try{await firebaseMethods.signInWithEmailAndPassword(firebaseAuth,form.email.value,form.password.value);err('')}catch(e){err('Connexion impossible : '+e.message)}};
     $('auth-register').onclick=async()=>{if(!form.reportValidity())return;try{await firebaseMethods.createUserWithEmailAndPassword(firebaseAuth,form.email.value,form.password.value);err('')}catch(e){err('Inscription impossible : '+e.message)}};
     $('auth-google').onclick=async()=>{try{await firebaseMethods.signInWithPopup(firebaseAuth,new firebaseMethods.GoogleAuthProvider());err('')}catch(e){err('Connexion Google impossible : '+e.message)}};
   }else if(user){
+    const grid=section.querySelector('.formgrid');
+    const modesField=document.createElement('div');modesField.className='full';
+    modesField.innerHTML='<label>Variante de poker</label><div class="choices">'+Object.keys(modes).map(k=>'<button type="button" class="choice '+(k===variant?'active':'')+'" data-mode="'+k+'" onclick="setMode(\''+k+'\')">'+modes[k]+'<small>'+desc[k]+'</small></button>').join('')+'</div>';
+    grid.insertBefore(modesField,grid.children[1]);
+    const advanced=document.createElement('details');advanced.className='lobby-options';
+    advanced.innerHTML='<summary>Paramètres avancés</summary><div class="formgrid"></div>';
+    for(const id of ['tournament-stack','tournament-bb','tournament-minutes','tournament-growth'])advanced.lastElementChild.append($(id).parentElement);
+    grid.insertBefore(advanced,$('tournament-create'));
+    setMode(variant);
     $('auth-logout').onclick=async()=>{try{await firebaseMethods.signOut(firebaseAuth);err('')}catch(e){err(e.message)}};
     $('tournament-create').onclick=()=>tournamentRequest('tournamentCreate',{name:$('tournament-name').value,tableSize:$('tournament-size').value,stack:$('tournament-stack').value,bb:$('tournament-bb').value,minutes:$('tournament-minutes').value,growth:$('tournament-growth').value,variant});
     $('tournament-join').onclick=()=>tournamentJoin($('tournament-code').value);
@@ -232,6 +290,34 @@ function card(c,i=-1,flipAt=0){if(!c)return '<div class="card empty"></div>';if(
 function markBoardReveals(nextRoom){if(!room||room.hand!==nextRoom.hand){boardFlips.clear();return}const oldCount=room.board?.length||0,newCount=nextRoom.board?.length||0;if(newCount<=oldCount)return;const at=Date.now();for(let i=oldCount;i<newCount;i++){boardFlips.set(nextRoom.hand+':'+i,at);if(sound)setTimeout(playCardFlip,(i<3?i-oldCount:0)*90)}}
 function home(){room=null;lastLevel=0;app.innerHTML='<section class="hero"><div><h1>À vous de <span class="gold">jouer.</span></h1><p>Réunissez vos amis autour d’une table privée, entraînez-vous contre des bots ou organisez votre propre tournoi.</p></div><div class="heroart">'+card('14s')+card('13h')+'</div></section><div class="lobbygrid"><section class="panel"><div class="panelhead"><h2>Créer une table</h2><span class="badge">2 à 8 joueurs</span></div><form id="create"><div class="formgrid"><div class="full"><label>Pseudo</label><input name="name" maxlength="24" placeholder="Votre pseudo" value="'+esc(localStorage.getItem('river-name')||'')+'" required></div><div class="full"><label>Variante de poker</label><div class="choices">'+Object.keys(modes).map(k=>'<button type="button" class="choice '+(k===variant?'active':'')+'" data-mode="'+k+'" onclick="setMode(\''+k+'\')">'+modes[k]+'<small>'+desc[k]+'</small></button>').join('')+'</div></div><div><label>Format</label><select name="format"><option value="tournament">Tournoi Sit & Go</option><option value="cash">Partie libre</option></select></div><div><label>Nombre de places</label><select name="max">'+[2,3,4,5,6,7,8].map(n=>'<option '+(n===6?'selected':'')+'>'+n+'</option>').join('')+'</select></div><div><label>Tapis de départ</label><input name="stack" type="number" value="1000" min="100" max="1000000" required></div><div><label>Grosse blinde initiale</label><input name="bb" type="number" value="20" min="2" required></div><div><label>Durée du niveau (min)</label><input name="minutes" type="number" value="7" min="1" max="60" required></div><div><label>Progression des blindes</label><select name="growth"><option value="150">× 1,5</option><option value="200" selected>× 2</option><option value="125">× 1,25</option></select></div><div class="full"><label>Adversaires ordinateur</label><select name="bots">'+[0,1,2,3,4,5,6,7].map(n=>'<option value="'+n+'" '+(n===1?'selected':'')+'>'+n+(n===0?' — humains uniquement':' bot(s)')+'</option>').join('')+'</select></div><button class="primary full">Créer le salon</button></div></form></section><div><section class="panel"><div class="joinicon">♣</div><h2>Rejoindre une table</h2><p class="muted space">Un ami vous a envoyé un code ? Entrez-le ici pour rejoindre sa partie.</p><form id="join" class="space"><label>Pseudo</label><input name="name" required maxlength="24" placeholder="Votre pseudo" value="'+esc(localStorage.getItem('river-name')||'')+'"><label class="space">Code du salon</label><input name="code" required maxlength="6" placeholder="ABC123" style="text-transform:uppercase;letter-spacing:.16em" value="'+esc(new URLSearchParams(location.search).get('room')||'')+'"><button class="green wide space">Rejoindre</button></form></section><section class="panel space"><div class="panelhead"><h2>Variantes disponibles</h2></div><div class="mode-list">'+Object.keys(modes).map(k=>'<div class="mode-item"><b>'+modes[k]+'</b><small>'+desc[k]+'</small></div>').join('')+'</div></section></div></div>';['create','join'].forEach(op=>$(op).onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));localStorage.setItem('river-name',data.name);send(op,{...data,variant})});setMode(variant)}
 function setMode(k){variant=k;document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===k);b.setAttribute('aria-pressed',String(b.dataset.mode===k))});let max=document.querySelector('[name=max]');Array.from(max.options).forEach(o=>o.disabled=k==='draw'&&+o.value>6);if(max.selectedOptions[0].disabled)max.value='6';const size=$('tournament-size');if(size){Array.from(size.options).forEach(o=>o.disabled=k==='draw'&&+o.value>6);if(size.selectedOptions[0].disabled)size.value='6'}}
+const originalHome=home;
+home=function(){
+  originalHome();
+  const grid=app.querySelector('.lobbygrid'),create=grid.firstElementChild,join=grid.lastElementChild.firstElementChild;
+  const createGrid=create.querySelector('.formgrid'),advanced=document.createElement('details');
+  advanced.className='lobby-options';
+  advanced.innerHTML='<summary>Paramètres avancés</summary><div class="formgrid"></div>';
+  for(const name of ['stack','bb','minutes','growth','bots'])advanced.lastElementChild.append(createGrid.querySelector('[name='+name+']').parentElement);
+  createGrid.insertBefore(advanced,createGrid.lastElementChild);
+  create.querySelector('.panelhead .badge').textContent='Table privée';
+  join.querySelector('.joinicon').remove();
+  for(const form of [create.querySelector('form'),join.querySelector('form')]){
+    for(const input of form.querySelectorAll('input,select')){
+      const label=input.previousElementSibling;
+      if(label?.tagName==='LABEL'){input.id=form.id+'-'+input.name;label.htmlFor=input.id}
+    }
+  }
+  app.innerHTML='<div class="lobby-shell"><div id="lobby-menu"><section class="lobby-intro"><div><div class="lobby-kicker">Votre poker, entre amis</div><h1>Une place à <em>votre table.</em></h1><p>Créez votre partie, retrouvez vos amis et laissez les cartes parler.</p></div><div class="lobby-emblem" aria-hidden="true">♠</div></section><nav class="lobby-menu" aria-label="Menu principal"><button class="lobby-action" onclick="showLobbyView(\'create\')"><span class="lobby-icon" aria-hidden="true">♠</span><strong>Créer une table</strong><small>Une partie privée à votre façon</small><span class="lobby-arrow" aria-hidden="true">↗</span></button><button class="lobby-action" onclick="showLobbyView(\'join\')"><span class="lobby-icon" aria-hidden="true">♣</span><strong>Rejoindre</strong><small>Vous avez reçu un code ?</small><span class="lobby-arrow" aria-hidden="true">↗</span></button><button class="lobby-action" onclick="showLobbyView(\'tournament\')"><span class="lobby-icon" aria-hidden="true">♦</span><strong>Tournois</strong><small>Multi-tables &amp; parties classées</small><span class="lobby-arrow" aria-hidden="true">↗</span></button></nav><div class="lobby-bottom"><span>Tables privées · Jetons fictifs</span><button class="lobby-ranking-link" onclick="showLobbyView(\'ranking\')">Voir le classement &nbsp; →</button></div></div><section id="lobby-create" class="lobby-view" hidden><button class="lobby-back" onclick="showLobbyView(\'menu\')">← Retour au menu</button><div id="create-content"></div></section><section id="lobby-join" class="lobby-view" hidden><button class="lobby-back" onclick="showLobbyView(\'menu\')">← Retour au menu</button><div id="join-content"></div></section><section id="lobby-tournament" class="lobby-view" hidden><button class="lobby-back" onclick="showLobbyView(\'menu\')">← Retour au menu</button><div id="tournament-content"></div></section><section id="lobby-ranking" class="lobby-view" hidden><button class="lobby-back" onclick="showLobbyView(\'menu\')">← Retour au menu</button><div id="ranking-content"></div></section></div>';
+  $('create-content').append(create);$('join-content').append(join);
+  showTournamentEntry();showLobbyView(lobbyView,false);
+};
+function showLobbyView(view,focus=true){
+  if(!['menu','create','join','tournament','ranking'].includes(view))return;
+  lobbyView=view;
+  for(const name of ['menu','create','join','tournament','ranking'])$('lobby-'+name).hidden=name!==view;
+  err('');
+  if(focus){const target=$('lobby-'+view).querySelector(view==='menu'?'.lobby-action':'.lobby-back');target?.focus({preventScroll:true});window.scrollTo(0,0)}
+}
 let requestDone=Promise.resolve(),pendingUserAction=false;
 async function send(op,data={}){
   if(tournamentCodeValue){if(op==='act')return tournamentRequest('tournamentAct',data);if(op==='poll')return tournamentRequest('tournamentPoll');return}
@@ -251,7 +337,7 @@ async function send(op,data={}){
   }catch(e){err(e.message);if(op==='poll'&&!room){session=null;sessionStorage.removeItem('river-session');home()}}
   finally{busy=false;release();if(op!=='poll'){pendingUserAction=false;const status=app.querySelector('.action-status');if(status)status.textContent=''}}
 }
-function leave(){tournamentGeneration++;session=null;tournamentCodeValue=null;tournament=null;renderedRoomKey=null;renderedTournamentKey=null;sessionStorage.removeItem('river-session');localStorage.removeItem('river-tournament');home();if(firebaseAuth)showTournamentEntry();err('')}
+function leave(){tournamentGeneration++;session=null;tournamentCodeValue=null;tournament=null;renderedRoomKey=null;renderedTournamentKey=null;lobbyView='menu';sessionStorage.removeItem('river-session');localStorage.removeItem('river-tournament');home();err('')}
 function copyCode(){if(tournamentCodeValue)return copyTournament();navigator.clipboard?.writeText(location.origin+'/?room='+room.code).then(()=>{const el=$('copy');if(el)el.textContent='Lien copié !'}).catch(()=>err('Code à partager : '+room.code))}
 function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=740;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.start();o.stop(ac.currentTime+.35)}catch{}}
 function playCardFlip(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const duration=.16,buffer=ac.createBuffer(1,Math.floor(ac.sampleRate*duration),ac.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);const source=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();source.buffer=buffer;filter.type='bandpass';filter.frequency.value=1450;filter.Q.value=.7;source.connect(filter);filter.connect(gain);gain.connect(ac.destination);gain.gain.setValueAtTime(.0001,ac.currentTime);gain.gain.linearRampToValueAtTime(.075,ac.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+duration);source.start();source.stop(ac.currentTime+duration)}catch{}}

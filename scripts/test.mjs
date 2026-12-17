@@ -46,7 +46,9 @@ let finishPoll;const calls=[];
 const room={code:'ABC234',variant:'holdem',format:'tournament',started:1000,minutes:1,now:1000,hand:1,stage:'preflop',turn:0,turnAt:1000,emotes:[],level:1,board:[],winners:[],log:[],players:[{id:'me',name:'Hôte',cards:['14s','13h'],chips:990},{id:'1',name:'Nova',cards:['?','?'],chips:980}],blind:20,call:10,minRaise:20,current:20,maxRaise:1000,canRaise:true};
 const response=()=>({ok:true,json:async()=>({token:'token',room:{...room}})});
 const context=createContext({document,window:{},location:{search:''},URLSearchParams,localStorage:{getItem:()=>'',setItem(){}},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},MutationObserver:class{observe(){}},setInterval(){},setTimeout,Date,Map,Set,Promise,fetch:async(url,options)=>{const op=JSON.parse(options.body).op;calls.push(op);if(op==='poll')return new Promise(resolve=>{finishPoll=()=>resolve(response())});return response()}});
-runInContext(script,context);
+// This stub exercises the game renderer; lobby navigation requires a real DOM.
+assert(script.includes("}catch{}home();if(session)"));
+runInContext(script.replace("}catch{}home();if(session)", "}catch{}if(session)"),context);
 const poll=runInContext("send('poll')",context),action=runInContext("send('act',{action:'call'})",context);
 assert.deepEqual(calls,['poll']);finishPoll();await poll;await action;
 assert.deepEqual(calls,['poll','act'],'une action attend le polling au lieu d’être perdue');
