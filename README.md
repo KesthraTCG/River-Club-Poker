@@ -14,8 +14,9 @@ Pour des joueurs sur le même réseau, ils ouvrent http://<IP du serveur>:3000. 
 - Mise minimale, relance, tapis, égalités et pots secondaires, classement, historique.
 - Tapis, grosse blinde initiale, durée et facteur de hausse configurables, changement du montant de base en cours de partie.
 - Synchronisation par requêtes HTTP régulières et contrôle de concurrence en base. Le passage de niveau s'applique à la prochaine main; le son peut être activé dans l'interface.
+- La table indique le tour, les dernières actions, les mises et les gains. Les boutons de mise rapide règlent le montant total engagé pour le tour ; en Five Card Draw, les cartes à échanger sont aussi sélectionnables au clavier.
 ## Développement
-Modifier worker/engine.js, worker/api.js et worker/page.html, puis npm run build.
+Après une modification de `worker/engine.js`, `worker/api.js` ou `worker/page.html`, lancer `npm run build`, redémarrer `npm start` puis actualiser l’onglet. Le serveur charge la version compilée au démarrage.
 npm test valide les quatre variantes, la distribution des jetons, la confidentialité des cartes et la concurrence de base.
 ## Limites V1
 Bots simples, pas d'authentification par compte, pas de tournois multi-tables ni de classement global, sessions conservées dans l'onglet. En cas de déconnexion prolongée, un joueur check ou fold après 45 secondes lorsqu'un autre navigateur interroge le serveur. Les bots et la progression se déclenchent également au polling. Pas de certification de conformité aux règles de toutes les salles ni de test de charge. Pour un service public, prévoir expiration des salons, limitation de débit, surveillance, contrôle d'accès, récupération des sessions et audit du moteur.
