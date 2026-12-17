@@ -4,6 +4,14 @@ if(req.method!=='POST')return json({error:'Méthode invalide'},405);
 let b;try{b=await req.json()}catch{return json({error:'Requête invalide'},400)}
 const db=env.DB;if(!db)return json({error:'Base de données indisponible.'},503);
 try{
+if(b.op==='leaderboard'){const rows=await db.prepare('SELECT winner_name, COUNT(*) AS wins FROM tournaments WHERE winner_uid IS NOT NULL GROUP BY winner_uid ORDER BY wins DESC, winner_name ASC LIMIT 50').bind().all();return json({ranking:rows.results})}
+if(typeof b.op==='string'&&b.op.startsWith('tournament')){
+if(!env.firebaseConfig||!env.verifyUser)return json({error:'Authentification Firebase non configurée.'},503);
+const authorization=req.headers.get('Authorization')||'';
+if(!authorization.startsWith('Bearer '))return json({error:'Connectez-vous pour participer.'},401);
+let user;try{user=await env.verifyUser(authorization.slice(7))}catch(e){console.error('Vérification Firebase:',e.message);return json({error:'Session Firebase invalide ou indisponible.'},401)}
+return await tournamentApi(b,db,user)
+}
 if(b.op==='create'){const {s,token}=makeRoom(b);await db.prepare('INSERT INTO rooms(code,version,state,updated) VALUES(?,0,?,?)').bind(s.code,JSON.stringify(s),Date.now()).run();return json({token,room:view(s,token)})}
 const code=String(b.code||'').trim().toUpperCase();if(!/^[A-Z2-9]{6}$/.test(code))throw Error('Code de salon invalide.');
 for(let attempt=0;attempt<5;attempt++){
@@ -23,4 +31,4 @@ return json({token,room:view(s,token)})
 }return json({error:'Conflit temporaire, réessayez.'},409)
 }catch(e){return json({error:e.message},400)}
 }
-export default {async fetch(req,env){const path=new URL(req.url).pathname;if(path==='/api')return api(req,env);if(path==='/')return new Response(PAGE,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});return new Response('Not found',{status:404})}};
+export default {async fetch(req,env){const path=new URL(req.url).pathname;if(path==='/api')return api(req,env);if(path==='/firebase-config')return json({config:env.firebaseConfig||null});if(path==='/')return new Response(PAGE,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});return new Response('Not found',{status:404})}};

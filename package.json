@@ -1,1 +1,1 @@
-{"name":"river-club-poker","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22.13.0"},"scripts":{"start":"node server.mjs","build":"bash scripts/build.sh","test":"node scripts/test.mjs"}}
+{"name":"river-club-poker","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22.13.0"},"scripts":{"start":"node --env-file-if-exists=.env server.mjs","build":"bash scripts/build.sh","test":"node scripts/test.mjs && node scripts/test-tournaments.mjs","firebase:configure":"node scripts/firebase-config.mjs"}}

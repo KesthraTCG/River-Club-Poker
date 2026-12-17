@@ -38,7 +38,7 @@ const html=readFileSync(new URL('../worker/page.html',import.meta.url),'utf8');
 const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];assert(script);new Script(script);
 const elements=new Map(),element=()=>({style:{},querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},append(){},setAttribute(){}});
 const max={options:[{value:'6',disabled:false}],selectedOptions:[{disabled:false}]};
-const document={head:{append(){}},createElement:()=>element(),getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)},querySelectorAll:()=>[],querySelector:()=>max};
+const document={head:{append(){}},createElement:()=>element(),getElementById(id){if(id==='tournament-size')return null;if(!elements.has(id))elements.set(id,element());return elements.get(id)},querySelectorAll:()=>[],querySelector:()=>max};
 const app=document.getElementById('app'),table=element();
 Object.defineProperty(app,'innerHTML',{set(html){this.firstElementChild={html}}});
 app.querySelector=selector=>selector==='.tablepanel'?table:null;
