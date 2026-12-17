@@ -8,6 +8,10 @@ npm start
 Ouvrir http://localhost:3000. Aucune dépendance npm externe. La base SQLite est créée automatiquement dans le répertoire courant.
 Pour des joueurs sur le même réseau, ils ouvrent http://<IP du serveur>:3000. Pour Internet, déployer sur un VPS Node derrière un reverse proxy HTTPS (ex. Caddy ou Nginx). Définir PORT et POKER_DB si nécessaire. Ne pas exposer la base SQLite ni un répertoire de fichiers. Le code d'un salon est communiqué aux joueurs; chaque navigateur reçoit un jeton de session distinct.
 
+## Production
+
+Le site est servi par Nginx sur `poker.studio-karasu.nc` et par le service systemd `river-club-poker`, lié à `127.0.0.1:3107`. Chaque push sur `main` déclenche les vérifications GitHub Actions puis déploie le commit courant via une clé SSH limitée à cette opération. Les releases sont dans `/var/www/river-club-poker/releases`, la configuration Firebase dans `/etc/river-club-poker/environment` et la base persistante dans `/var/lib/river-club-poker/`. Sauvegarder cette base et la configuration séparément. Un échec du contrôle de démarrage restaure la release précédente ; les migrations de base de données ne sont pas annulées automatiquement. Les scripts système sous `/usr/local/sbin/river-club-*` sont installés séparément et ne se mettent pas à jour automatiquement avec le dépôt.
+
 ## Authentification et tournois classés
 
 Les tournois multi-tables exigent Firebase Authentication, avec e-mail/mot de passe ou Google. Les tables existantes restent accessibles sans compte. Le navigateur télécharge le SDK Firebase depuis `gstatic.com` ; une connexion Internet est nécessaire. Le serveur vérifie la signature et les attributs des jetons Firebase à l'aide des certificats publics Google.

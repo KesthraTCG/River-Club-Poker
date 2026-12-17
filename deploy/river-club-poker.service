@@ -1,0 +1,28 @@
+[Unit]
+Description=River Club Poker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=river-poker
+Group=river-poker
+WorkingDirectory=/var/www/river-club-poker/current
+Environment=NODE_ENV=production
+Environment=PORT=3107
+Environment=HOST=127.0.0.1
+Environment=POKER_DB=/var/lib/river-club-poker/poker.sqlite
+EnvironmentFile=/etc/river-club-poker/environment
+ExecStart=/opt/koutchi-runtime/node-v22.23.3-linux-x64/bin/node /var/www/river-club-poker/current/server.mjs
+Restart=on-failure
+RestartSec=5
+StateDirectory=river-club-poker
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

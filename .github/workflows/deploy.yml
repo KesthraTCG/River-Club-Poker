@@ -1,0 +1,35 @@
+name: Deploy River Club
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: river-club-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build && git diff --exit-code -- worker/index.js && npm test && node scripts/validate-artifact.mjs
+      - name: Deploy validated main commit
+        env:
+          DEPLOY_KEY: ${{ secrets.RIVER_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.RIVER_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/river_deploy
+          chmod 600 ~/.ssh/river_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/river_deploy -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes river-deploy@107.191.56.224 "deploy $GITHUB_SHA"
